@@ -1,0 +1,23 @@
+{
+  "title": "A counterexample to Seidenfeld's short-run calibration conjecture",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>Seidenfeld (1985), p. 289, footnote 21, conjectured that repeating the uniform prior is optimal for short sequences of at most seven binary predictions under the empirical Brier-calibration criterion. We give a predictable two-stage policy that strictly improves on the constant forecast at N=5, 6 and 7, and in fact at every N>=5. At N=5 the original vector criterion decreases from 7/30 to 86/375. The proof is analytic and checked by exact rational enumeration. The result refutes the stated optimality conjecture, not the paper's general impropriety conclusion. No worldwide priority or external peer-review claim.</p><p>Jingkun Zhang is the accountable human author. ChatGPT assisted proof, verification and writing; earlier Astra-assisted work informed the broader research program. AI collaborators are not scholarly authors.</p><p>Original text CC BY 4.0; original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "forecast calibration",
+    "Brier score",
+    "Beta-Bernoulli model",
+    "counterexample",
+    "precipitation verification"
+  ]
+}
