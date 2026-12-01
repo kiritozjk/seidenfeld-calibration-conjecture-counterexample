@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\title{A counterexample to Seidenfeld's short-run calibration conjecture}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Seidenfeld (1985), p.~289, footnote 21, conjectured that repeating a uniform prior is optimal for short sequences of at most seven binary forecasts under the empirical Brier-calibration criterion. We exhibit a predictable policy improving on the constant forecast at $N=5,6,7$, and in fact at every $N\ge5$. At $N=5$ the expected original vector criterion decreases from $7/30$ to $86/375$. The proof uses elementary beta-binomial moments and is independently corroborated by exact rational enumeration. The counterexample concerns the stated optimality conjecture, not the paper's main conclusion on impropriety.
+\end{abstract}
+
+\section{Problem and score convention}
+Seidenfeld \cite{seidenfeld}, pp.~288--289, studies the reliability component of the Brier score \cite{brier,murphy} for finite sequences of probabilistic weather forecasts. Footnote 21 explicitly conjectures that the constant prior forecast is optimal for a uniform beta prior and a horizon $N\le7$. The question is distinct from whether the constant strategy improves on truthful Bayesian reporting.
+
+Let $\Theta\sim\mathrm{Unif}[0,1]$ and, conditionally on $\Theta$, let $X_1,\ldots,X_N$ be independent Bernoulli$(\Theta)$ variables. Here $X_i=1$ denotes a wet day. A forecast $p_i\in[0,1]$ is chosen using only $X_1,\ldots,X_{i-1}$. For every realized distinct report $q$, let $n_q$ be its number of occurrences and $k_q$ the number of wet observations assigned to it. Define the scalar empirical reliability loss
+\[
+ C_N=\frac{1}{N}\sum_{q:n_q>0} n_q
+       \left(q-\frac{k_q}{n_q}\right)^2.
+\]
+The two-component vector Brier-calibration loss in \cite{seidenfeld}, p.~288, is exactly $2C_N$, since both reported probabilities and observed frequencies sum to one. Thus minimization and comparisons are identical under either convention. No rounding or data-dependent bins are introduced.
+
+\section{A two-stage counterexample}
+The constant policy $P_0$ reports $1/2$ every day. Define $P_1$ by reporting $1/2$ on the first three days. After observing the first three outcomes, choose a single report for all remaining days:
+\[
+\begin{cases}
+ 1/5,& (X_1,X_2,X_3)=(0,0,0),\\
+ 4/5,& (X_1,X_2,X_3)=(1,1,1),\\
+ 1/2,&\text{otherwise}.
+\end{cases}
+\]
+This is a predictable policy: there is no use of a future verifying observation. It uses the posterior mean at the switching decision on the two extreme histories, then freezes the report. It is not the fully updating Bayesian policy.
+
+\begin{theorem}
+For every integer $N\ge4$, the improvement in expected scalar calibration loss is
+\begin{equation}
+ \E C_N(P_0)-\E C_N(P_1)
+ =\frac{9N^2-47N+20}{200N^2}. \label{eq:gain}
+\end{equation}
+In particular the improvement is strictly positive for every $N\ge5$. Hence the conjectured optimality of $P_0$ on the range $N\le7$ is false.
+\end{theorem}
+\begin{proof}
+The prior predictive total count is uniform on $\{0,\ldots,N\}$: for a particular path with $k$ wet observations, integration gives
+\[
+ \Pr(X=x)=\int_0^1\theta^k(1-\theta)^{N-k}\,d\theta
+ =\frac{1}{(N+1)\binom Nk}.
+\]
+Consequently, writing $K=\sum_i X_i$,
+\begin{equation}
+ \E C_N(P_0)=\E(1/2-K/N)^2=\frac{N+2}{12N}. \label{eq:base}
+\end{equation}
+
+Let $r=N-3\ge1$ and condition on the history $000$. Its probability is $1/4$, by integration of $(1-\theta)^3$. The posterior is Beta$(1,4)$. The number $J$ of wet observations among the remaining $r$ days therefore has
+\[
+ \E[J\mid 000]=r/5,\qquad
+ v:=\Var(J\mid 000)=\frac{2r(r+5)}{75}.
+\]
+Indeed, the variance formula follows from conditional binomial variance plus the variance of its conditional mean: the posterior mean is $1/5$ and posterior variance is $2/75$.
+
+Under $P_0$ all $N$ reports are identical, whereas under $P_1$ the first three form a $1/2$ group and the remaining $r$ form a separate $1/5$ group. Thus
+\begin{align*}
+ \E[NC_N(P_0)\mid000]&=\frac{v+(r/5-N/2)^2}{N},\\
+ \E[NC_N(P_1)\mid000]&=\frac34+\frac{v}{r}.
+\end{align*}
+Subtracting, with $r=N-3$, gives
+\[
+ \frac{9N^2-47N+20}{100N}.
+\]
+The history $111$ has the same probability $1/4$ and the same conditional gain by symmetry. For all other histories the policies coincide. Dividing by $N$ and multiplying by $1/2$ proves \eqref{eq:gain}. The numerator is $10$ at $N=5$, and its increase from $N$ to $N+1$ is $18N-38>0$ for $N\ge5$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rccc}
+\toprule
+$N$ & $\E C_N(P_0)$ & $\E C_N(P_1)$ & Gain\\
+\midrule
+5 & $7/60$ & $43/375$ & $1/500$\\
+6 & $1/9$ & $41/400$ & $31/3600$\\
+7 & $3/28$ & $459/4900$ & $33/2450$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=5$, the corresponding original vector losses are $7/30$ and $86/375$, giving improvement $1/250$. Thus a horizon within the exact published range suffices to refute the statement.
+
+\section{Interpretation and verification}
+The result is about finite-sample empirical reliability, not population calibration or forecast skill in the general sense. To illustrate the distinction, consider the proper scalar Brier loss $B_N=N^{-1}\sum_i(p_i-X_i)^2$ \cite{brier,murphy}. For $N=5$, exact calculations give
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Policy & $\E C_5$ & $\E B_5$\\
+\midrule
+Constant prior & $7/60$ & $1/4$\\
+Two-stage policy & $43/375$ & $29/125$\\
+Fully updating posterior mean & $7/40$ & $43/200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordering under empirical reliability differs from the proper overall score. In particular, the honest Bayesian policy has worse empirical reliability than the two-stage policy but better expected Brier loss. The counterexample therefore strengthens the motivation for distinguishing empirical calibration components from proper scores. Related work on finite-sample biases in Brier decompositions includes \cite{ferro}; it is not evidence of the historical conjecture's resolution.
+
+The companion \texttt{verify.py} independently enumerates every binary path for $N=1,\ldots,12$ with exact rational probabilities, evaluates the distinct-report groups on each path, and checks the analytic expressions. It needs only the Python standard library. The analytic proof establishes all horizons in the theorem; enumeration is a reproducibility check.
+
+\section{Scope and priority}
+The 1985 source and its original printed pages 288--289 were checked directly. Bounded searches of title, DOI, author, and terms for the one-note conjecture did not locate a prior proof or counterexample. This is not a comprehensive priority search and does not establish that the conjecture remained continuously open until this note. The mathematical claim is the explicit refutation, not certified worldwide priority. We do not identify the globally optimal policy, prove optimality for $N\le4$, or establish the smallest failing horizon. The result does not contradict Seidenfeld's main impropriety conclusion.
+
+The wet/dry model is idealized; it does not represent actual climate hindcasts or justify optimizing an operational weather system on empirical reliability alone. For subseasonal precipitation verification, the distinction matters particularly when verification samples are short or serially dependent. Further work must model issue-time information, dependence and out-of-sample evaluation explicitly.
+
+\paragraph{Attribution and rights.}
+Jingkun Zhang is the accountable human author. ChatGPT assisted literature search, mathematical derivation, code verification and drafting. AI systems are not scholarly authors. The work has been internally checked, not externally peer reviewed. Original text and documentation are CC BY 4.0; original code is MIT, to the extent of rights held.
+
+\begin{thebibliography}{9}
+\bibitem{seidenfeld} T. Seidenfeld (1985). Calibration, coherence, and scoring rules. \emph{Philosophy of Science}, 52(2), 274--294. \href{https://doi.org/10.1086/289244}{doi:10.1086/289244}. In particular pp.~288--289 and footnote 21.
+\bibitem{brier} G. W. Brier (1950). Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review}, 78, 1--3.
+\bibitem{murphy} A. H. Murphy (1973). A new vector partition of the probability score. \emph{Journal of Applied Meteorology}, 12, 595--600.
+\bibitem{ferro} C. A. T. Ferro and T. E. Fricker (2012). A bias-corrected decomposition of the Brier score. \emph{Quarterly Journal of the Royal Meteorological Society}. \href{https://doi.org/10.1002/qj.1924}{doi:10.1002/qj.1924}.
+\end{thebibliography}
+\end{document}
